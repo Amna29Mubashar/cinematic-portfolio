@@ -317,12 +317,12 @@ export const ProjectsSection: React.FC = () => {
                       {project.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="p-3.5 rounded-sm border border-[#8C6D4F]/25 bg-[#050403] flex items-center justify-between"
+                          className="p-3.5 rounded-sm border border-[#8C6D4F]/25 bg-[#050403] flex items-baseline justify-between gap-4"
                         >
-                          <span className="text-[10px] font-mono text-[#A8988B]">
+                          <span className="shrink-0 text-[10px] font-mono text-[#A8988B]">
                             {m.label}
                           </span>
-                          <span className="text-[11px] font-mono font-medium text-[#F7E7C4]">
+                          <span className="min-w-0 text-right text-[11px] font-mono font-medium text-[#F7E7C4]">
                             {m.value}
                           </span>
                         </div>

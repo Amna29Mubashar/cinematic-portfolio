@@ -22,9 +22,9 @@ const bentoCategories = [
   {
     title: 'AI AGENTS',
     badge: 'BUILDER',
-    items: ['Claude API', 'LLM APIs', 'Tool Calling', 'RAG', 'MCP', 'Agent Workflows', 'Guardrails', 'Prompt Design', 'Python', 'Claude Code'],
-    description: 'Agents that read context, plan, call real tools and act on real data with guardrails and human approval. Latest: an open-source App Review Agent that turns App Store reviews into GitHub issues and drafted replies.',
-    stat: 'SHIPPED: APP REVIEW AGENT',
+    items: ['Claude API', 'LLM APIs', 'Tool Calling', 'RAG', 'MCP', 'Agent Workflows', 'Multi-Agent Systems', 'Web Search', 'Guardrails', 'Prompt Design', 'Python', 'Claude Code'],
+    description: 'Agents that read context, plan, call real tools and act on real data with guardrails and human approval. Shipped as open source: an App Review Agent that turns App Store reviews into GitHub issues and replies, and Research Crew, a multi-agent team that writes cited research reports.',
+    stat: '2 AGENTS SHIPPED',
     colSpan: 'lg:col-span-5',
   },
   {

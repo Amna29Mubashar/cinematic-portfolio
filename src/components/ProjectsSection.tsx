@@ -119,6 +119,23 @@ const projects: Project[] = [
       { label: 'MODEL', value: 'Open Core' },
     ],
   },
+  {
+    number: '07',
+    title: 'App Review Agent',
+    group: 'PERSONAL PROJECT',
+    category: 'AI AGENT / PYTHON',
+    badges: ['OPEN SOURCE'],
+    description:
+      'An AI agent that reads an app\'s latest App Store reviews and does the follow-up work a product team would do by hand: sorts every review into bugs, feature requests and praise, ranks bugs by how many people they affect, opens GitHub issues for the top problems, and drafts a reply to every unhappy user. Built with Claude tool calling, with guardrails: dry run by default, human approval before any issue is opened, and every issue must cite the real reviews behind it.',
+    link: 'https://github.com/Amna29Mubashar/review-agent',
+    linkLabel: 'VIEW CODE ON GITHUB',
+    tech: ['Python', 'Claude API', 'Tool Calling', 'GitHub API', 'App Store Feed', 'Pytest', 'GitHub Actions'],
+    metrics: [
+      { label: 'TOOLS', value: 'Fetch · File Issues · Report' },
+      { label: 'SAFETY', value: 'Human Approval + Dry Run' },
+      { label: 'OUTPUT', value: 'Report, Replies & Issues' },
+    ],
+  },
 ];
 
 export const ProjectsSection: React.FC = () => {

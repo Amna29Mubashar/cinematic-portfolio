@@ -136,6 +136,23 @@ const projects: Project[] = [
       { label: 'OUTPUT', value: 'Report, Replies & Issues' },
     ],
   },
+  {
+    number: '08',
+    title: 'Research Crew',
+    group: 'PERSONAL PROJECT',
+    category: 'MULTI-AGENT AI / PYTHON',
+    badges: ['OPEN SOURCE'],
+    description:
+      'A team of four AI agents that researches any question and writes a report where every fact links to its source. A Planner splits the question into focused sub-questions, Researchers search the web in parallel, a Fact-checker drops weak claims and sends the team back to fill gaps, and a Writer produces the final cited report. Sources are collected and numbered in code, so every citation points to a real page.',
+    link: 'https://github.com/Amna29Mubashar/research-crew',
+    linkLabel: 'VIEW CODE ON GITHUB',
+    tech: ['Python', 'Claude API', 'Multi-Agent', 'Web Search', 'Parallel Execution', 'Pytest', 'GitHub Actions'],
+    metrics: [
+      { label: 'AGENTS', value: 'Planner · Researchers · Checker · Writer' },
+      { label: 'SPEED', value: 'Researchers Run in Parallel' },
+      { label: 'TRUST', value: 'Every Fact Cited & Checked' },
+    ],
+  },
 ];
 
 export const ProjectsSection: React.FC = () => {

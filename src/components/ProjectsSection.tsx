@@ -216,7 +216,7 @@ export const ProjectsSection: React.FC = () => {
         {/* React Bits Stacking Deck */}
 <ScrollStack
   itemDistance={20}
-  itemScale={0.035}
+  itemScale={0.015}
   itemStackDistance={28}
   stackPosition="15%"
   scaleEndPosition="6%"

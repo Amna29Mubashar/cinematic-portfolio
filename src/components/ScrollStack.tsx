@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useLayoutEffect, useRef, useCallback, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import './ScrollStack.css';
 
@@ -44,6 +44,19 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   useWindowScroll = true,
   onStackComplete,
 }) => {
+  // Stacking needs a tall, wide viewport. On phones and tablets the cards are
+  // taller than the screen, so they are shown as a plain list instead.
+  const stackQuery = '(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)';
+  const [isStacked, setIsStacked] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(stackQuery).matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(stackQuery);
+    const onChange = () => setIsStacked(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const stackCompletedRef = useRef(false);
   const animationFrameRef = useRef<number | null>(null);
@@ -53,6 +66,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   const endElementTopRef = useRef(0);
   const lastTransformsRef = useRef(new Map());
   const isUpdatingRef = useRef(false);
+  const viewportRef = useRef({ width: 0, height: 0 });
 
   const calculateProgress = useCallback((scrollTop: number, start: number, end: number) => {
     if (scrollTop < start) return 0;
@@ -71,7 +85,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     if (useWindowScroll) {
       return {
         scrollTop: window.scrollY,
-        containerHeight: window.innerHeight,
+        containerHeight: viewportRef.current.height || window.innerHeight,
       };
     } else {
       const scroller = scrollerRef.current;
@@ -103,7 +117,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       const pinEnd = endElementTop - containerHeight / 2;
 
       const scaleProgress = calculateProgress(scrollTop, triggerStart, triggerEnd);
-      const targetScale = baseScale + i * itemScale;
+      const targetScale = Math.min(1, baseScale + i * itemScale);
       const scale = 1 - scaleProgress * (1 - targetScale);
       const rotation = rotationAmount ? i * rotationAmount * scaleProgress : 0;
 
@@ -215,18 +229,25 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     const cards = cardsRef.current;
     if (!cards.length) return;
 
-    // Record natural top positions against the real, currently-settled layout.
-    initialTopsRef.current = cards.map((card) => {
-      const rect = card.getBoundingClientRect();
-      return rect.top + window.scrollY;
-    });
+    // Record natural top positions. offsetTop ignores CSS transforms, so a
+    // re-measure in the middle of the stack can't read the cards' moved
+    // positions as their real ones (that mismatch made cards jump).
+    const pageTop = (el: HTMLElement) => {
+      let top = 0;
+      let node: HTMLElement | null = el;
+      while (node) {
+        top += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      return top;
+    };
+    viewportRef.current = { width: window.innerWidth, height: window.innerHeight };
+    initialTopsRef.current = cards.map(pageTop);
 
     const endElement = useWindowScroll
       ? (document.querySelector('.scroll-stack-end') as HTMLElement)
       : (scrollerRef.current?.querySelector('.scroll-stack-end') as HTMLElement);
-    endElementTopRef.current = endElement
-      ? endElement.getBoundingClientRect().top + window.scrollY
-      : 0;
+    endElementTopRef.current = endElement ? pageTop(endElement) : 0;
 
     lastTransformsRef.current.clear();
     updateCardTransforms();
@@ -239,6 +260,18 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
     cardsRef.current = cards;
 
+    if (!isStacked) {
+      cards.forEach((card, i) => {
+        card.style.zIndex = '';
+        card.style.transform = 'none';
+        card.style.filter = '';
+        card.style.willChange = 'auto';
+        card.style.marginBottom = i < cards.length - 1 ? '24px' : '';
+      });
+      cardsRef.current = [];
+      return;
+    }
+
     // Apply layout-affecting styles (marginBottom) BEFORE measuring positions,
     // so cardTop reflects real post-margin layout, not pre-margin natural flow.
     cards.forEach((card, i) => {
@@ -246,7 +279,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       if (i < cards.length - 1) {
         card.style.marginBottom = `${itemDistance}px`;
       }
-      card.style.willChange = 'transform, filter';
+      card.style.willChange = blurAmount ? 'transform, filter' : 'transform';
       card.style.transformOrigin = 'top center';
       card.style.backfaceVisibility = 'hidden';
       card.style.transform = 'translateZ(0)';
@@ -262,10 +295,27 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     // address bar settles. Re-measure once each of those has had a chance to
     // land, instead of trusting the single synchronous measurement at mount.
     let resizeFrame: number | null = null;
-    const handleResize = () => {
+    const scheduleMeasure = () => {
       if (resizeFrame) cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(measurePositions);
     };
+    const handleResize = () => {
+      const { width, height } = viewportRef.current;
+      const widthChanged = window.innerWidth !== width;
+      const bigHeightChange = Math.abs(window.innerHeight - height) > 160;
+      if (!widthChanged && !bigHeightChange) return;
+      scheduleMeasure();
+    };
+
+    // Content that changes height later (images, fonts) moves the cards too.
+    const inner = scrollerRef.current?.querySelector('.scroll-stack-inner');
+    let lastInnerHeight = 0;
+    const ro = new ResizeObserver((entries) => {
+      const h = Math.round(entries[0].contentRect.height);
+      if (lastInnerHeight && h !== lastInnerHeight) scheduleMeasure();
+      lastInnerHeight = h;
+    });
+    if (inner) ro.observe(inner);
 
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleResize);
@@ -277,12 +327,17 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         cancelAnimationFrame(animationFrameRef.current);
       }
       if (resizeFrame) cancelAnimationFrame(resizeFrame);
+      ro.disconnect();
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
       window.removeEventListener('load', measurePositions);
       if (lenisRef.current) {
         lenisRef.current.destroy();
+        lenisRef.current = null;
       }
+      cardsRef.current.forEach((card) => {
+        card.style.transform = 'none';
+      });
       stackCompletedRef.current = false;
       cardsRef.current = [];
       initialTopsRef.current = [];
@@ -303,6 +358,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     setupLenis,
     updateCardTransforms,
     measurePositions,
+    isStacked,
   ]);
 
   return (

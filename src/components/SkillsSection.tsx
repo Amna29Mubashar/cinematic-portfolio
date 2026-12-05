@@ -92,7 +92,7 @@ export const SkillsSection: React.FC = () => {
           className="flex items-center space-x-4 mb-7"
         >
           <span
-            className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
+            className="text-[13px] font-medium tracking-[0.12em] uppercase text-[#D4AF37]"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             03 / SKILLS
@@ -147,10 +147,10 @@ export const SkillsSection: React.FC = () => {
 
               {/* Card Meta Header */}
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#D4AF37] group-hover:text-[#F3DBB3] transition-colors">
+                <span className="text-xs font-mono tracking-[0.12em] uppercase text-[#D4AF37] group-hover:text-[#F3DBB3] transition-colors">
                   {block.badge}
                 </span>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 border border-[#8C6D4F]/40 text-[#C4B5A5] bg-[#17130F] group-hover:border-[#D4AF37]/50 group-hover:text-white transition-all">
+                <span className="text-xs font-mono px-2.5 py-0.5 border border-[#8C6D4F]/40 text-[#C4B5A5] bg-[#17130F] group-hover:border-[#D4AF37]/50 group-hover:text-white transition-all">
                   {block.stat}
                 </span>
               </div>
@@ -165,7 +165,7 @@ export const SkillsSection: React.FC = () => {
 
               {/* Description */}
               <p
-                className="text-xs sm:text-sm text-[#A8988B] font-light leading-relaxed mb-7 max-w-xl group-hover:text-[#D5CBC0] transition-colors"
+                className="text-[15px] text-[#A8988B] font-normal leading-relaxed mb-7 max-w-xl group-hover:text-[#D5CBC0] transition-colors"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 {block.description}
@@ -176,7 +176,7 @@ export const SkillsSection: React.FC = () => {
                 {block.items.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3.5 py-1.5 text-[10.5px] font-medium tracking-[0.16em] uppercase rounded-sm border border-[#8C6D4F]/35 bg-[#171310] text-[#E8D7C5] group-hover:border-[#D4AF37]/50 group-hover:bg-[#1F1914] group-hover:text-white transition-all duration-300"
+                    className="px-3.5 py-1.5 text-xs font-medium tracking-[0.04em] rounded-sm border border-[#8C6D4F]/35 bg-[#171310] text-[#E8D7C5] group-hover:border-[#D4AF37]/50 group-hover:bg-[#1F1914] group-hover:text-white transition-all duration-300"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     {tech}

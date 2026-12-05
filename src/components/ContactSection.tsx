@@ -56,7 +56,7 @@ export const ContactSection: React.FC = () => {
                 className="flex items-center space-x-4 mb-5"
               >
                 <span
-                  className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
+                  className="text-[13px] font-medium tracking-[0.12em] uppercase text-[#D4AF37]"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
                   05 / CONTACT
@@ -86,7 +86,7 @@ export const ContactSection: React.FC = () => {
               </motion.div>
 
               <p
-                className="text-xs sm:text-[13px] font-light text-[#A8988B] leading-relaxed max-w-md"
+                className="text-[15px] font-normal text-[#A8988B] leading-relaxed max-w-md"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 Hiring, have a project in mind, or just want to say hello? Send me a message below and I'll reply by email, usually within a day.
@@ -96,7 +96,7 @@ export const ContactSection: React.FC = () => {
               <div className="mt-8 flex flex-col gap-3">
                 <a
                   href="mailto:amnamubashar29@gmail.com"
-                  className="text-xs sm:text-[13px] font-light text-[#E8DFD8] hover:text-[#D4AF37] transition-colors"
+                  className="text-[15px] font-normal text-[#E8DFD8] hover:text-[#D4AF37] transition-colors"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
                   amnamubashar29@gmail.com
@@ -106,7 +106,7 @@ export const ContactSection: React.FC = () => {
                     href="https://github.com/Amna29Mubashar"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#8C6D4F] hover:text-[#D4AF37] transition-colors"
+                    className="text-xs font-medium tracking-[0.12em] uppercase text-[#B08D63] hover:text-[#D4AF37] transition-colors"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     GitHub
@@ -115,7 +115,7 @@ export const ContactSection: React.FC = () => {
                     href="https://linkedin.com/in/amna-mubashar"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#8C6D4F] hover:text-[#D4AF37] transition-colors"
+                    className="text-xs font-medium tracking-[0.12em] uppercase text-[#B08D63] hover:text-[#D4AF37] transition-colors"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     LinkedIn
@@ -150,7 +150,7 @@ export const ContactSection: React.FC = () => {
                 <h3 className="text-3xl text-white font-normal uppercase" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                   MESSAGE SENT
                 </h3>
-                <p className="text-xs text-[#A8988B] font-light" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+                <p className="text-sm text-[#A8988B] font-normal" style={{ fontFamily: "'Montserrat', sans-serif" }}>
                   Thank you! I'll get back to you by email soon.
                 </p>
               </div>
@@ -159,7 +159,7 @@ export const ContactSection: React.FC = () => {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <span className="block text-[11px] font-medium tracking-[0.14em] uppercase text-[#C4B5A5] mb-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+                    <span className="block text-[13px] font-medium tracking-[0.04em] uppercase text-[#C4B5A5] mb-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
                       Your name
                     </span>
                     <input
@@ -168,13 +168,13 @@ export const ContactSection: React.FC = () => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Sarah Khan"
-                      className="w-full bg-[#120F0C] border border-[#8C6D4F]/30 focus:border-[#D4AF37] text-base sm:text-sm text-white placeholder-[#8C6D4F] px-4 py-3 outline-none rounded-sm transition-colors"
+                      className="w-full bg-[#120F0C] border border-[#8C6D4F]/30 focus:border-[#D4AF37] text-base sm:text-sm text-white placeholder-[#A88761] px-4 py-3 outline-none rounded-sm transition-colors"
                       style={{ fontFamily: "'Montserrat', sans-serif" }}
                     />
                   </div>
 
                   <div>
-                    <span className="block text-[11px] font-medium tracking-[0.14em] uppercase text-[#C4B5A5] mb-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+                    <span className="block text-[13px] font-medium tracking-[0.04em] uppercase text-[#C4B5A5] mb-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
                       Your email
                     </span>
                     <input
@@ -183,14 +183,14 @@ export const ContactSection: React.FC = () => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full bg-[#120F0C] border border-[#8C6D4F]/30 focus:border-[#D4AF37] text-base sm:text-sm text-white placeholder-[#8C6D4F] px-4 py-3 outline-none rounded-sm transition-colors"
+                      className="w-full bg-[#120F0C] border border-[#8C6D4F]/30 focus:border-[#D4AF37] text-base sm:text-sm text-white placeholder-[#A88761] px-4 py-3 outline-none rounded-sm transition-colors"
                       style={{ fontFamily: "'Montserrat', sans-serif" }}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <span className="block text-[11px] font-medium tracking-[0.14em] uppercase text-[#C4B5A5] mb-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+                  <span className="block text-[13px] font-medium tracking-[0.04em] uppercase text-[#C4B5A5] mb-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
                     Message
                   </span>
                   <textarea
@@ -199,7 +199,7 @@ export const ContactSection: React.FC = () => {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell me about the role or project..."
-                    className="w-full bg-[#120F0C] border border-[#8C6D4F]/30 focus:border-[#D4AF37] text-base sm:text-sm text-white placeholder-[#8C6D4F] p-4 outline-none rounded-sm transition-colors resize-none"
+                    className="w-full bg-[#120F0C] border border-[#8C6D4F]/30 focus:border-[#D4AF37] text-base sm:text-sm text-white placeholder-[#A88761] p-4 outline-none rounded-sm transition-colors resize-none"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   />
                 </div>
@@ -207,10 +207,10 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full py-3.5 border border-[#8C6D4F]/50 bg-[#14100D] hover:border-[#D4AF37] hover:bg-[#1A1510] text-[#E8DFD8] hover:text-[#F7E7C4] text-xs font-medium tracking-[0.25em] uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.5)] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-3.5 border border-[#8C6D4F]/50 bg-[#14100D] hover:border-[#D4AF37] hover:bg-[#1A1510] text-[#E8DFD8] hover:text-[#F7E7C4] text-sm font-semibold tracking-[0.06em] transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.5)] disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
-                  {sending ? 'SENDING...' : 'SEND MESSAGE ↗'}
+                  {sending ? 'Sending…' : 'Send message ↗'}
                 </button>
 
                 {error && (
@@ -230,10 +230,10 @@ export const ContactSection: React.FC = () => {
 
         {/* System Footer Line */}
         <div className="pt-16 mt-16 border-t border-[#8C6D4F]/15 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
-          <span className="text-[10px] font-mono tracking-widest text-[#8C6D4F] uppercase">
+          <span className="text-xs font-mono tracking-widest text-[#B08D63] uppercase">
             AMNA MUBASHAR · LAHORE, PAKISTAN
           </span>
-          <span className="text-[10px] font-mono text-[#8C6D4F]">
+          <span className="text-xs font-mono text-[#B08D63]">
             © {new Date().getFullYear()} • OPEN TO REMOTE ROLES
           </span>
         </div>

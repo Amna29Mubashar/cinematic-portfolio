@@ -94,7 +94,7 @@ export const AboutSection: React.FC = () => {
           className="flex items-center space-x-4 mb-10"
         >
           <span 
-            className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
+            className="text-[13px] font-medium tracking-[0.12em] uppercase text-[#D4AF37]"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             01 / ABOUT ME
@@ -131,7 +131,7 @@ export const AboutSection: React.FC = () => {
             {/* Concise Bio Paragraph */}
             <motion.p
               variants={fadeUpVariants}
-              className="text-xs sm:text-sm md:text-[14.5px] font-light text-[#B3A497] leading-[1.85] tracking-wide mb-10 max-w-xl"
+              className="text-[15px] md:text-base font-normal text-[#B3A497] leading-[1.85] tracking-wide mb-10 max-w-xl"
               style={{ fontFamily: "'Montserrat', sans-serif" }}
             >
               I'm <span className="text-[#F3DBB3] font-medium">Amna Mubashar</span>, a full-stack product engineer and co-founder with 5+ years shipping production software: native iOS (Swift, SwiftUI, UIKit), cross-platform apps (Flutter, React Native), web (React, TypeScript), and the backends behind them (Supabase/PostgreSQL, Firebase). I build AI agents that call real tools and act on real data, I'm growing into data engineering, and I ship one open-source app every month. I've taken products from first sketch to App Store release solo, and led technical delivery for enterprise clients in events, business SaaS, healthcare and fitness.
@@ -145,12 +145,12 @@ export const AboutSection: React.FC = () => {
               {/* Stat 1 */}
               <div className="flex flex-col">
                 <span 
-                  className="text-3xl sm:text-4xl font-light text-[#F4EBE2] tracking-tight"
+                  className="text-3xl sm:text-4xl font-normal text-[#F4EBE2] tracking-tight"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   5+
                 </span>
-                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                <span className="text-xs font-medium tracking-[0.12em] uppercase text-[#A8988B] mt-0.5">
                   Years Shipping Production Apps
                 </span>
               </div>
@@ -158,12 +158,12 @@ export const AboutSection: React.FC = () => {
               {/* Stat 2 */}
               <div className="flex flex-col">
                 <span
-                  className="text-3xl sm:text-4xl font-light text-[#D4AF37] tracking-tight"
+                  className="text-3xl sm:text-4xl font-normal text-[#D4AF37] tracking-tight"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   7
                 </span>
-                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                <span className="text-xs font-medium tracking-[0.12em] uppercase text-[#A8988B] mt-0.5">
                   Apps Designed &amp; Shipped
                 </span>
               </div>
@@ -171,12 +171,12 @@ export const AboutSection: React.FC = () => {
               {/* Stat 3 */}
               <div className="flex flex-col">
                 <span
-                  className="text-3xl sm:text-4xl font-light text-[#F4EBE2] tracking-tight"
+                  className="text-3xl sm:text-4xl font-normal text-[#F4EBE2] tracking-tight"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   1
                 </span>
-                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                <span className="text-xs font-medium tracking-[0.12em] uppercase text-[#A8988B] mt-0.5">
                   Product Studio Founded
                 </span>
               </div>
@@ -184,12 +184,12 @@ export const AboutSection: React.FC = () => {
               {/* Stat 4 */}
               <div className="flex flex-col">
                 <span
-                  className="text-3xl sm:text-4xl font-light text-[#D4AF37] tracking-tight"
+                  className="text-3xl sm:text-4xl font-normal text-[#D4AF37] tracking-tight"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   E2E
                 </span>
-                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                <span className="text-xs font-medium tracking-[0.12em] uppercase text-[#A8988B] mt-0.5">
                   Figma → Backend → Release
                 </span>
               </div>

@@ -71,7 +71,7 @@ export const ExperienceSection: React.FC = () => {
           className="flex items-center space-x-4 mb-7"
         >
           <span
-            className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
+            className="text-[13px] font-medium tracking-[0.12em] uppercase text-[#D4AF37]"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             04 / EXPERIENCE
@@ -124,7 +124,7 @@ export const ExperienceSection: React.FC = () => {
               >
                 {/* Desktop Year (Left side of track) */}
                 <div className="hidden md:block w-[140px] shrink-0 pr-8 pt-0.5 text-right">
-                  <span className="text-[10px] font-mono tracking-[0.2em] text-[#8C6D4F] group-hover:text-[#D4AF37] transition-colors">
+                  <span className="text-xs font-mono tracking-[0.12em] text-[#B08D63] group-hover:text-[#D4AF37] transition-colors">
                     {stop.year}
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export const ExperienceSection: React.FC = () => {
                 <div className="ml-14 md:ml-12 pl-2">
                   {/* Mobile Year */}
                   <div className="md:hidden mb-1.5">
-                    <span className="text-[10px] font-mono tracking-[0.2em] text-[#D4AF37]">
+                    <span className="text-xs font-mono tracking-[0.12em] text-[#D4AF37]">
                       {stop.year}
                     </span>
                   </div>
@@ -152,14 +152,14 @@ export const ExperienceSection: React.FC = () => {
                   </h3>
                   
                   <span 
-                    className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
+                    className="block text-xs font-medium tracking-[0.12em] uppercase text-[#B08D63] mb-2"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     {stop.organization}
                   </span>
                   
                   <p 
-                    className="text-xs sm:text-[13px] font-light text-[#A8988B] leading-[1.7] max-w-lg group-hover:text-[#D5CBC0] transition-colors"
+                    className="text-[15px] font-normal text-[#A8988B] leading-[1.7] max-w-lg group-hover:text-[#D5CBC0] transition-colors"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     {stop.description}

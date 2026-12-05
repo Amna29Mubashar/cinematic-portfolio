@@ -23,11 +23,11 @@ const projects: Project[] = [
     title: 'Expo Pass',
     group: 'CLIENT PROJECT',
     category: 'EVENTS PLATFORM / iOS · iPadOS · visionOS',
-    badges: ['LIVE'],
+    badges: ['Live'],
     description:
       'Event app used at international conferences and expos with tens of thousands of attendees: agendas, sessions, speakers, exhibitors, attendee networking, venue maps, personal schedules, downloadable materials, organiser alerts and Apple Wallet passes. Designed a Realm-based persistence and sync system with Operation Queues for background sync and local-first UI; migrated networking to a custom URLSession/Codable layer; built QR check-in and badge generation.',
     link: 'https://apps.apple.com/us/app/expo-pass/id921625648',
-    linkLabel: 'VIEW ON APP STORE',
+    linkLabel: 'View on App Store',
     tech: ['Swift', 'Realm', 'URLSession', 'Codable', 'Apple Wallet', 'Stripe SDK', 'AWS Amplify', 'Firebase'],
     metrics: [
       { label: 'SCALE', value: '10,000s of Attendees' },
@@ -40,11 +40,11 @@ const projects: Project[] = [
     title: 'MyTime Scheduler',
     group: 'CLIENT PROJECT',
     category: 'BUSINESS SaaS / iOS · iPadOS',
-    badges: ['LIVE'],
+    badges: ['Live'],
     description:
       'All-in-one platform for service businesses: scheduling and calendar, client CRM, point of sale and inventory, in-app messaging, analytics, automated marketing and a booking marketplace. Worked on a long-running Objective-C and Swift codebase, building complex offline and cache systems, custom booking variation features, and Stripe Terminal card-reader payments at the point of sale.',
     link: 'https://apps.apple.com/us/app/mytime-scheduler/id982024232',
-    linkLabel: 'VIEW ON APP STORE',
+    linkLabel: 'View on App Store',
     tech: ['Objective-C', 'Swift', 'Stripe Terminal', 'POS', 'Offline Cache'],
     metrics: [
       { label: 'PRODUCT', value: '7 Business Tools in One App' },
@@ -57,11 +57,11 @@ const projects: Project[] = [
     title: 'Ascended: Fitness RPG',
     group: 'CLIENT PROJECT',
     category: 'FITNESS GAME / iOS',
-    badges: ['LIVE'],
+    badges: ['Live'],
     description:
       'Kickstarter-backed (196% funded) RPG where real workouts level up your hero: custom hero creation, story-driven missions, Hero Paths shaped by your training habits, leaderboards, faction houses, group missions and a social feed, with Apple Health-synced training and subscription access.',
     link: 'https://apps.apple.com/us/app/ascended-fitness-rpg/id6755092670',
-    linkLabel: 'VIEW ON APP STORE',
+    linkLabel: 'View on App Store',
     tech: ['Swift', 'SwiftUI', 'Apple HealthKit', 'RevenueCat', 'MapKit'],
     metrics: [
       { label: 'DESIGN', value: 'Full Game Design & Development' },
@@ -75,11 +75,11 @@ const projects: Project[] = [
     title: 'Party Companion',
     group: 'PERSONAL PROJECT',
     category: 'SOCIAL / PARTY GAMES APP',
-    badges: ['LAUNCHED'],
+    badges: ['Launched'],
     description:
       'A party games and tools app with six built-in games (Pictionary, Dumb Charades, Never Have I Ever, Would You Rather, Truth or Dare, Heads Up) plus a dice roller, timer, coin flip, and a smart team generator that parses an uploaded PDF or Excel file of names to auto-split teams. Designed and built end-to-end as Co-founder/CPO of UV Apps.',
     link: 'https://apps.apple.com/us/app/party-companion/id6756276508',
-    linkLabel: 'VIEW ON APP STORE',
+    linkLabel: 'View on App Store',
     tech: ['Flutter', 'Supabase', 'Lottie', '3D Animations', 'PDF/Excel Parsing'],
     metrics: [
       { label: 'GAMES', value: '6 Built-In Games' },
@@ -92,7 +92,7 @@ const projects: Project[] = [
     title: 'Re-wear',
     group: 'PERSONAL PROJECT',
     category: 'P2P RESALE & RENTAL MARKETPLACE',
-    badges: ['LAUNCHED'],
+    badges: ['Launched'],
     description:
       'Users list clothing, jewelry, and shoes to sell or rent. Architected a conflict-safe booking system using PostgreSQL date-range exclusion constraints to guarantee zero double-bookings under concurrent requests, plus an append-only financial ledger for payments, deposits, and payouts.',
     tech: ['Flutter', 'Supabase', 'PostgreSQL'],
@@ -107,11 +107,11 @@ const projects: Project[] = [
     title: 'PeekPrompt',
     group: 'PERSONAL PROJECT',
     category: 'macOS APP',
-    badges: ['LAUNCHED', 'OPEN SOURCE'],
+    badges: ['Launched', 'Open source'],
     description:
       'A teleprompter that sits in the MacBook notch right under the camera, so you keep eye contact while you read. Hidden from screen recordings, with classic and voice-activated scrolling and a voice-reactive glowing border. The first app in my one-open-source-app-a-month series: the free core is public on GitHub.',
     link: 'https://github.com/Amna29Mubashar/PeekPrompt',
-    linkLabel: 'VIEW CODE ON GITHUB',
+    linkLabel: 'View code on GitHub',
     tech: ['Swift', 'SwiftUI', 'macOS', 'Voice-Reactive UI', 'Open Source'],
     metrics: [
       { label: 'PLACEMENT', value: 'Under the Notch' },
@@ -124,11 +124,11 @@ const projects: Project[] = [
     title: 'App Review Agent',
     group: 'PERSONAL PROJECT',
     category: 'AI AGENT / PYTHON',
-    badges: ['OPEN SOURCE'],
+    badges: ['Open source'],
     description:
       'An AI agent that reads an app\'s latest App Store reviews and does the follow-up work a product team would do by hand: sorts every review into bugs, feature requests and praise, ranks bugs by how many people they affect, opens GitHub issues for the top problems, and drafts a reply to every unhappy user. Built with Claude tool calling, with guardrails: dry run by default, human approval before any issue is opened, and every issue must cite the real reviews behind it.',
     link: 'https://github.com/Amna29Mubashar/review-agent',
-    linkLabel: 'VIEW CODE ON GITHUB',
+    linkLabel: 'View code on GitHub',
     tech: ['Python', 'Claude API', 'Tool Calling', 'GitHub API', 'App Store Feed', 'Pytest', 'GitHub Actions'],
     metrics: [
       { label: 'TOOLS', value: 'Fetch · File Issues · Report' },
@@ -141,11 +141,11 @@ const projects: Project[] = [
     title: 'Research Crew',
     group: 'PERSONAL PROJECT',
     category: 'MULTI-AGENT AI / PYTHON',
-    badges: ['OPEN SOURCE'],
+    badges: ['Open source'],
     description:
       'A team of four AI agents that researches any question and writes a report where every fact links to its source. A Planner splits the question into focused sub-questions, Researchers search the web in parallel, a Fact-checker drops weak claims and sends the team back to fill gaps, and a Writer produces the final cited report. Sources are collected and numbered in code, so every citation points to a real page.',
     link: 'https://github.com/Amna29Mubashar/research-crew',
-    linkLabel: 'VIEW CODE ON GITHUB',
+    linkLabel: 'View code on GitHub',
     tech: ['Python', 'Claude API', 'Multi-Agent', 'Web Search', 'Parallel Execution', 'Pytest', 'GitHub Actions'],
     metrics: [
       { label: 'AGENTS', value: 'Planner · Researchers · Checker · Writer' },
@@ -176,7 +176,7 @@ export const ProjectsSection: React.FC = () => {
           className="flex items-center space-x-4 mb-5"
         >
           <span
-            className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
+            className="text-[13px] font-medium tracking-[0.12em] uppercase text-[#D4AF37]"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             02 / PROJECTS
@@ -205,7 +205,7 @@ export const ProjectsSection: React.FC = () => {
           </h2>
 
           <p
-            className="text-xs sm:text-sm font-light text-[#A8988B] max-w-sm mt-4 md:mt-0 leading-relaxed"
+            className="text-[15px] font-normal text-[#A8988B] max-w-sm mt-4 md:mt-0 leading-relaxed"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             Enterprise platforms I built for clients at Devsinc, and my own products I took from idea to launch. I also ship one open-source app every month on GitHub.
@@ -254,10 +254,10 @@ export const ProjectsSection: React.FC = () => {
                         <span className="text-xs font-mono font-bold text-[#D4AF37]">
                           {project.number} //
                         </span>
-                        <span className="text-[10.5px] font-mono tracking-[0.25em] uppercase text-[#D4AF37]/80">
+                        <span className="text-xs font-mono tracking-[0.12em] uppercase text-[#D4AF37]/80">
                           {project.group}
                         </span>
-                        <span className="text-[10.5px] font-mono tracking-[0.25em] uppercase text-[#A8988B]">
+                        <span className="text-xs font-mono tracking-[0.12em] uppercase text-[#A8988B]">
                           · {project.category}
                         </span>
                       </div>
@@ -266,8 +266,8 @@ export const ProjectsSection: React.FC = () => {
                           {project.badges.map((b) => (
                             <span
                               key={b}
-                              className={`px-2.5 py-1 text-[10px] font-semibold tracking-[0.2em] uppercase rounded-sm ${
-                                b === 'OPEN SOURCE'
+                              className={`px-2.5 py-1 text-xs font-semibold tracking-[0.04em] rounded-sm ${
+                                b === 'Open source'
                                   ? 'border border-[#D4AF37]/70 text-[#F3DBB3]'
                                   : 'bg-[#D4AF37] text-black'
                               }`}
@@ -287,7 +287,7 @@ export const ProjectsSection: React.FC = () => {
                       </h3>
 
                       <p
-                        className="text-xs sm:text-sm md:text-[14px] font-light text-[#BDB0A4] leading-[1.85] tracking-wide mb-8 max-w-2xl"
+                        className="text-[15px] md:text-base font-normal text-[#BDB0A4] leading-[1.85] tracking-wide mb-8 max-w-2xl"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
                         {project.description}
@@ -299,7 +299,7 @@ export const ProjectsSection: React.FC = () => {
                       {project.tech.map((t) => (
                         <span
                           key={t}
-                          className="px-3 py-1 text-[10px] font-medium tracking-[0.16em] uppercase rounded-sm border border-[#8C6D4F]/40 bg-[#16120E] text-[#E8D7C5] group-hover:border-[#D4AF37]/50 transition-all duration-300"
+                          className="px-3 py-1 text-xs font-medium tracking-[0.04em] rounded-sm border border-[#8C6D4F]/40 bg-[#16120E] text-[#E8D7C5] group-hover:border-[#D4AF37]/50 transition-all duration-300"
                           style={{ fontFamily: "'Montserrat', sans-serif" }}
                         >
                           {t}
@@ -311,7 +311,7 @@ export const ProjectsSection: React.FC = () => {
                   {/* Right Column (5 Cols) */}
                   <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6 lg:pl-6 lg:border-l lg:border-[#8C6D4F]/25">
                     <div className="space-y-3">
-                      <span className="text-[9.5px] font-mono tracking-[0.25em] uppercase text-[#8C6D4F] block mb-2">
+                      <span className="text-xs font-mono tracking-[0.12em] uppercase text-[#B08D63] block mb-2">
                         KEY HIGHLIGHTS
                       </span>
                       {project.metrics.map((m) => (
@@ -319,10 +319,10 @@ export const ProjectsSection: React.FC = () => {
                           key={m.label}
                           className="p-3.5 rounded-sm border border-[#8C6D4F]/25 bg-[#050403] flex items-baseline justify-between gap-4"
                         >
-                          <span className="shrink-0 text-[10px] font-mono text-[#A8988B]">
+                          <span className="shrink-0 text-xs font-mono text-[#A8988B]">
                             {m.label}
                           </span>
-                          <span className="min-w-0 text-right text-[11px] font-mono font-medium text-[#F7E7C4]">
+                          <span className="min-w-0 text-right text-[13px] font-mono font-medium text-[#F7E7C4]">
                             {m.value}
                           </span>
                         </div>
@@ -334,15 +334,15 @@ export const ProjectsSection: React.FC = () => {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center space-x-3 px-6 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                        className="inline-flex items-center justify-center space-x-3 px-6 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-sm font-semibold tracking-[0.04em] transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
-                        <span>{project.linkLabel ?? 'VIEW PROJECT'}</span>
+                        <span>{project.linkLabel ?? 'View project'}</span>
                         <span className="text-xs">↗</span>
                       </a>
                     ) : project.note ? (
                       <div
-                        className="inline-flex items-center justify-center px-6 py-3.5 border border-[#8C6D4F]/30 text-[#8C6D4F] text-[11px] font-medium tracking-[0.24em] uppercase"
+                        className="inline-flex items-center justify-center px-6 py-3.5 border border-[#8C6D4F]/30 text-[#B08D63] text-sm font-semibold tracking-[0.04em]"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
                         <span>{project.note}</span>
